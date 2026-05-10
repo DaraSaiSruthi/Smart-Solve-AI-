@@ -1,0 +1,27 @@
+nohup: ignoring input
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  suppress all logs with { quiet: true }
+Server running on http://localhost:5001
+[POST] /api/login
+[POST] /api/login
+[POST] /api/login
+[POST] /api/login
+[POST] /api/login
+[POST] /api/login
+[POST] /api/login
+[POST] /api/login
+[POST] /api/login
+[POST] /api/login
+[POST] /api/login
+[GET] /api/user/diagnoses/15
+[GET] /api/user/diagnoses/15
+[POST] /api/diagnoses
+[GET] /api/experts
+[GET] /api/user/diagnoses/15
+[GET] /api/experts
+[GET] /api/user/diagnoses/15
+[POST] /api/expert-requests
+[POST] /api/login
+[GET] /api/expert/dashboard/expert@gmail.com
+[GET] /api/expert/dashboard/expert@gmail.com
+[GET] /api/expert/dashboard/expert@gmail.com
+[GET] /api/expert/dashboard/expert@gmail.com

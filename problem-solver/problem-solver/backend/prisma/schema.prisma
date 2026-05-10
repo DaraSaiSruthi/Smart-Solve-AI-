@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int              @id @default(autoincrement())
+  name          String
+  email         String           @unique
+  password      String
+  phone         String?
+  role          String           @default("user")
+  experience    String?
+  expert_type   String?
+  created_at    DateTime         @default(now())
+  diagnoses     Diagnosis[]
+  support_tasks SupportIssue[]
+  activity_logs SystemActivity[]
+}
+
+model Expert {
+  id           Int             @id @default(autoincrement())
+  name         String
+  email        String          @unique
+  skill_area   String
+  experience   String?
+  type         String?
+  rating       Float           @default(0.0)
+  rating_count Int             @default(0)
+  sessions     Int             @default(0)
+  availability Boolean         @default(true)
+  status       String          @default("active")
+  requests     ExpertRequest[]
+}
+
+model Diagnosis {
+  id              Int                @id @default(autoincrement())
+  userId          Int
+  title           String
+  description     String?
+  risk_level      String
+  status          String             @default("Pending")
+  created_at      DateTime           @default(now())
+  user            User               @relation(fields: [userId], references: [id])
+  expert_requests ExpertRequest[]
+  safety_evals    SafetyEvaluation[]
+  images          UploadedImage[]
+  messages        Message[]
+}
+
+model SafetyEvaluation {
+  id           Int       @id @default(autoincrement())
+  diagnosisId  Int
+  risk_level   String
+  safety_score Int
+  diagnosis    Diagnosis @relation(fields: [diagnosisId], references: [id])
+}
+
+model UploadedImage {
+  id          Int       @id @default(autoincrement())
+  diagnosisId Int
+  image_path  String
+  uploaded_at DateTime  @default(now())
+  diagnosis   Diagnosis @relation(fields: [diagnosisId], references: [id])
+}
+
+model SupportIssue {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  subject    String
+  message    String
+  status     String   @default("open")
+  created_at DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id])
+}
+
+model ExpertRequest {
+  id          Int       @id @default(autoincrement())
+  expertId    Int
+  diagnosisId Int
+  status      String    @default("Pending")
+  priority    String    @default("Medium")
+  created_at  DateTime  @default(now())
+  diagnosis   Diagnosis @relation(fields: [diagnosisId], references: [id])
+  expert      Expert    @relation(fields: [expertId], references: [id])
+}
+
+model SystemActivity {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  description String
+  created_at  DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+model Message {
+  id          Int       @id @default(autoincrement())
+  diagnosisId Int
+  senderName  String
+  senderRole  String
+  text        String
+  created_at  DateTime  @default(now())
+  diagnosis   Diagnosis @relation(fields: [diagnosisId], references: [id], onDelete: Cascade)
+}

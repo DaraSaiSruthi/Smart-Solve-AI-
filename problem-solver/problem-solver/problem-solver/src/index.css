@@ -1,0 +1,88 @@
+:root {
+  /* Colors from description */
+  --primary-blue: #2563eb;
+  --primary-blue-hover: #1d4ed8;
+  --teal-gradient-start: #3b82f6;
+  --teal-gradient-end: #14b8a6;
+  
+  --bg-gray: #f3f4f6;
+  --bg-white: #ffffff;
+  
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-light: #9ca3af;
+  
+  --border-color: #e5e7eb;
+  
+  /* Status Colors */
+  --risk-high: #ef4444;    /* Red */
+  --risk-medium: #f97316;  /* Orange */
+  --risk-low: #3b82f6;     /* Blue */
+  
+  --status-active: #22c55e;
+  --status-pending: #eab308;
+  
+  /* Shadow */
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --card-radius: 16px;
+  
+  /* Sidebar */
+  --sidebar-width: 260px;
+  --header-height: 70px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-gray);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+/* Utilities */
+.card {
+  background: var(--bg-white);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 24px;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-gradient {
+  background: linear-gradient(to right, var(--teal-gradient-start), var(--teal-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
